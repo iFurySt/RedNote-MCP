@@ -39,6 +39,11 @@ server.tool(
     keywords: z.string().describe('搜索关键词'),
     limit: z.number().optional().describe('返回结果数量限制')
   },
+  {
+    title: 'Search Notes',
+    readOnlyHint: true,
+    openWorldHint: true
+  },
   async ({ keywords, limit = 10 }: { keywords: string; limit?: number }) => {
     logger.info(`Searching notes with keywords: ${keywords}, limit: ${limit}`)
     try {
@@ -63,6 +68,11 @@ server.tool(
   '获取笔记内容',
   {
     url: z.string().describe('笔记 URL')
+  },
+  {
+    title: 'Get Note Content',
+    readOnlyHint: true,
+    openWorldHint: true
   },
   async ({ url }: { url: string }) => {
     logger.info(`Getting note content for URL: ${url}`)
@@ -92,6 +102,11 @@ server.tool(
   {
     url: z.string().describe('笔记 URL')
   },
+  {
+    title: 'Get Note Comments',
+    readOnlyHint: true,
+    openWorldHint: true
+  },
   async ({ url }: { url: string }) => {
     logger.info(`Getting comments for URL: ${url}`)
     try {
@@ -112,7 +127,14 @@ server.tool(
 )
 
 // Add login tool
-server.tool('login', '登录小红书账号', {}, async () => {
+server.tool(
+  'login',
+  '登录小红书账号',
+  {
+    title: 'Login',
+    openWorldHint: true
+  },
+  async () => {
   logger.info('Starting login process')
   const authManager = new AuthManager()
   try {
