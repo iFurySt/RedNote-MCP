@@ -88,7 +88,7 @@ export class AuthManager {
 
         // Navigate to explore page
         logger.info('Navigating to explore page');
-        await this.page.goto('https://www.xiaohongshu.com/explore', {
+        await this.page.goto('https://www.rednote.com/explore', {
           waitUntil: 'domcontentloaded',
           timeout: timeoutMs
         });
@@ -98,7 +98,7 @@ export class AuthManager {
         if (userSidebar) {
           const isLoggedIn = await this.page.evaluate(() => {
             const sidebarUser = document.querySelector('.user.side-bar-component .channel');
-            return sidebarUser?.textContent?.trim() === '我';
+            return sidebarUser?.textContent?.trim() === 'Me';
           });
 
           if (isLoggedIn) {
@@ -131,7 +131,7 @@ export class AuthManager {
         // Verify the text content
         const isLoggedIn = await this.page.evaluate(() => {
           const sidebarUser = document.querySelector('.user.side-bar-component .channel');
-          return sidebarUser?.textContent?.trim() === '我';
+          return sidebarUser?.textContent?.trim() === 'Me';
         });
 
         if (!isLoggedIn) {
