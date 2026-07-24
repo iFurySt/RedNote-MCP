@@ -135,7 +135,7 @@ export class RedNoteTools {
         logger.info(`Processing note ${i + 1}/${Math.min(noteItems.length, limit)}`)
         try {
           // Click on the note cover to open detail
-          await noteItems[i].$eval('a.cover.mask.ld', (el: HTMLElement) => el.click())
+          await noteItems[i].$eval('a.cover.mask', (el: HTMLElement) => el.click())
 
           // Wait for the note page to load
           logger.info('Waiting for note page to load')
